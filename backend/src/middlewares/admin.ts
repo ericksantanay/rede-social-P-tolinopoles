@@ -1,0 +1,1 @@
+// Aqui eu verifico o role e para isso pego o jtw

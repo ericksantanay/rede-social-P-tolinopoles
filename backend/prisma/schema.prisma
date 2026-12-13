@@ -1,6 +1,5 @@
 generator client {
-  provider = "prisma-client-ts"
-  output   = "../src/generated"
+  provider = "prisma-client-js"
 }
 
 datasource db {
@@ -13,6 +12,7 @@ model usuariosPatolinopoles {
   id              String @id @default(auto()) @map("_id") @db.ObjectId
   nome            String @unique
   senha           String
+  email           String @unique
   anoNascimento   Int
   role            String
   

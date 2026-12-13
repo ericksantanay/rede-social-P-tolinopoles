@@ -30,14 +30,6 @@ const router = Router()
 // Rota Login
 router.post("/login", async (req: Request, res: Response) => {
 
-    // Requisição do corpo
-    const {nome, senha} = req.body;
-
-    // Verificando se os dados estão vindo do request
-    if (!nome || !senha) {
-        res.status(404).json({mensagem: "Erro cadastre-se"})
-        return
-    }
 
     try {
         // Buscando o usuario pelo nome
