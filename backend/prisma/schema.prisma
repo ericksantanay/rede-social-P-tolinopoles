@@ -7,33 +7,66 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-
 model usuarios {
-  id              String @id @default(auto()) @map("_id") @db.ObjectId
-  nome            String @unique
-  senha           String
-  email           String @unique
-  anoNascimento   Int
-  role            String
-  
-  postagens   postagemUser[] 
-  biografias  biografiaUsuario[]
-}
+  id            String @id @default(auto()) @map("_id") @db.ObjectId
+  nome          String @unique
+  senha         String
+  email         String @unique
+  anoNascimento Int
+  role          String
 
+  postagens     postagemUser[]
+  biografias    biografiaUsuario[]
+  curtidas      curtida[]
+  refreshTokens refreshTokenSession[]
+}
 
 model postagemUser {
-  id            String @id @default(auto()) @map("_id") @db.ObjectId
-  postagem      String
-  userId        String? @unique @db.ObjectId
+  id       String  @id @default(auto()) @map("_id") @db.ObjectId
+  imagem   String
+  postagem String
+  userId   String? @unique @db.ObjectId
 
-  usuario  usuariosPatolinopoles? @relation(fields: [userId], references: [id])
+  usuario  usuarios? @relation(fields: [userId], references: [id])
+  curtidas curtida[]
 }
 
-
 model biografiaUsuario {
-  id            String @id @default(auto()) @map("_id") @db.ObjectId
-  biografia     String
-  userId        String? @db.ObjectId @unique
-  
-  usuario       usuariosPatolinopoles? @relation(fields: [userId], references: [id])
+  id        String  @id @default(auto()) @map("_id") @db.ObjectId
+  biografia String
+  userId    String? @unique @db.ObjectId
+
+  usuario usuarios? @relation(fields: [userId], references: [id])
+}
+
+model curtida {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  userId  String   @db.ObjectId
+  usuario usuarios @relation(fields: [userId], references: [id])
+
+  postagemId String       @db.ObjectId
+  postagem   postagemUser @relation(fields: [postagemId], references: [id])
+
+  @@unique([userId, postagemId])
+}
+
+model refreshTokenSession {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  userId  String   @db.ObjectId
+  usuario usuarios @relation(fields: [userId], references: [id])
+
+  familyId  String
+  jti       String @unique
+  tokenHash String
+
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  replacedByJti String?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([familyId])
 }

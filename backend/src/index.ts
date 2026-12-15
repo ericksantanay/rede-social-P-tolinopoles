@@ -1,22 +1,22 @@
+import "dotenv/config";
 import express from "express"
 import cors from "cors";
-import "dotenv/config";
+import cookieParser from "cookie-parser";
 
-
-// Importando as minhas rotas
-import cadastrarUser from "./routes/cadastrar";
-import Login from "./routes/login";
-import postagem from "./routes/postagem";
-import biografia from "./routes/biografia";
-
-// cria o server principal
+// ====
 const app = express()
 app.use(express.json()) 
 app.use(express.urlencoded({ extended: true})) 
-
-
-// cors
+app.use(cookieParser());
 app.use(cors()); 
+app.use("/upload", express.static("upload"));
+// ====
+
+// Importando as minhas rotas
+import cadastrarUser from "./routes/cadastrar";
+import Login from "./routes/login.routes";
+import postagem from "./routes/postagem";
+import biografia from "./routes/biografia";
 
 // conectando as rotas no servidor
 app.use(cadastrarUser);
@@ -29,5 +29,5 @@ const PORT = process.env.PORT || 3000;
 
 
 app.listen(PORT, () => {
-  console.log("Servidor rodando")
+  console.log(`Servidor rodando na porta $${PORT}`)
 });
