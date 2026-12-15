@@ -9,7 +9,7 @@ datasource db {
 
 model usuarios {
   id            String @id @default(auto()) @map("_id") @db.ObjectId
-  nome          String @unique
+  nome          String
   senha         String
   email         String @unique
   anoNascimento Int
