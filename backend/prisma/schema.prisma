@@ -8,7 +8,7 @@ datasource db {
 }
 
 
-model usuariosPatolinopoles {
+model usuarios {
   id              String @id @default(auto()) @map("_id") @db.ObjectId
   nome            String @unique
   senha           String
