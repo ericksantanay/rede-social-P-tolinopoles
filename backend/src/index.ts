@@ -13,7 +13,7 @@ app.use("/upload", express.static("upload"));
 // ====
 
 // Importando as minhas rotas
-import cadastrarUser from "./routes/cadastrar";
+import cadastrarUser from "./routes/cadastrar.routes";
 import Login from "./routes/login.routes";
 import postagem from "./routes/postagem";
 import biografia from "./routes/biografia";
