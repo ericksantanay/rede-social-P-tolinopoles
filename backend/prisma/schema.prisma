@@ -23,8 +23,10 @@ model usuarios {
 
 model postagemUser {
   id       String  @id @default(auto()) @map("_id") @db.ObjectId
-  imagem   String
-  postagem String
+  texto    String?
+  imagem   String?
+  criadoEm DateTime @default(now())
+  
   userId   String? @unique @db.ObjectId
 
   usuario  usuarios? @relation(fields: [userId], references: [id])
