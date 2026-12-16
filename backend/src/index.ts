@@ -15,19 +15,19 @@ app.use("/upload", express.static("upload"));
 // Importando as minhas rotas
 import cadastrarUser from "./routes/cadastrar.routes";
 import Login from "./routes/login.routes";
-import postagem from "./routes/postagem";
-import biografia from "./routes/biografia";
+import carregarNome from "./routes/carregarNome.routes";
+// import postagem from "./routes/postagem";
+// import biografia from "./routes/biografia";
 
 // conectando as rotas no servidor
 app.use(cadastrarUser);
 app.use(Login);
-app.use(postagem);
-app.use(biografia);
-
+app.use(carregarNome);
+// app.use(postagem);
+// app.use(biografia);
 
 const PORT = process.env.PORT || 3000;
 
-
 app.listen(PORT, () => {
-  console.log(`Servidor rodando na porta $${PORT}`)
+  console.log(`Servidor rodando na porta${PORT}`)
 });
