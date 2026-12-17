@@ -27,7 +27,7 @@ model postagemUser {
   imagem   String?
   criadoEm DateTime @default(now())
   
-  userId   String? @unique @db.ObjectId
+  userId   String?  @db.ObjectId
 
   usuario  usuarios? @relation(fields: [userId], references: [id])
   curtidas curtida[]

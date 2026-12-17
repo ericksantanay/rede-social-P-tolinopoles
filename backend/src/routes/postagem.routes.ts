@@ -46,7 +46,6 @@ const upload = multer({
 });
 
 // ROTA PRIVADA!
-router.post("/postagem",verificarAuth, upload.single("file"), postagemController
-);
+router.post("/postagem",verificarAuth, upload.single("imagem"), postagemController);
 
 export default router;
