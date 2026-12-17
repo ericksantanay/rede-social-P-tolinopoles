@@ -7,10 +7,18 @@ export async function loginController(req: Request, res: Response) {
     // PEGANDO O NOME E A SENHA DO BODY
     const {email, senha} = req.body;
 
-    // VALIDANDO SE O NOME E A SENHA ESTA VINDO DO REQ.BODY
-    if (!email || !senha) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    // VERIFICANDO O TIPO DOS DADOS QUE ESTA VINDO
+    if (typeof email !== "string" || typeof senha !== "string" || !emailRegex.test(email) ) {
+        return res.status(400).json({mensagem: "Email ou senha invalidos"});
+    };
+
+    // VALIDAÇÕES
+    if (!email.trim() || !senha.trim()) {
         return res.status(400).json({mensagem: "O email e a senha são obrigatorios"});
     };
+    
 
     try {
 

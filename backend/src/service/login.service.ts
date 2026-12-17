@@ -23,7 +23,7 @@ export async function loginService(dados: dadosLoginService) {
     };
 
     // COMPARANDO A SENHA
-    const senhaComparada = bcrypt.compare(dados.senha, usuario.senha);
+    const senhaComparada = await bcrypt.compare(dados.senha, usuario.senha);
 
     if (!senhaComparada) {
         throw new Error("USUARIO_OU_SENHA_INVALIDOS");
