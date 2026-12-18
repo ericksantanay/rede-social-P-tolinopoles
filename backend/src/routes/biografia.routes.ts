@@ -5,6 +5,6 @@ import {biografiaController} from "../controller/biografia.controller";
 
 const router = Router();
  
-router.post('/biografiaRouter', verificarAuth,  biografiaController);
+router.post('/biografia', verificarAuth,  biografiaController);
 
 export default router;
