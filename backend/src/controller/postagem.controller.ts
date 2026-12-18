@@ -26,7 +26,7 @@ export async function postagemController(req: RequestUserId, res: Response) {
     };
 
     // VERIFICANDO A IMAGEM E O TEXTO SE ELES EXISTEM
-    if (!texto.trim() && !imagem) {
+    if (!texto && !imagem) {
         return res.status(400).json({mensagem: "A postagem precisa ter pelo menos um texto ou uma imagem."});
     };
 
