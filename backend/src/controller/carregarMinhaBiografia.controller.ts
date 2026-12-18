@@ -30,9 +30,9 @@ export async function carregarBiografiaController(req: RequestUserId, res: Respo
             });
         };
 
-        if (error instanceof Error && error.message === "VOCE_AINDA_NAO_TEM_UMA_BIOGRAFIA") {
+        if (error instanceof Error && error.message === "BIOGRAFIA_NAO_ENCONTRADA") {
             return res.status(404).json({
-                codigo: "VOCE_AINDA_NAO_TEM_UMA_BIOGRAFIA",
+                codigo: "BIOGRAFIA_NAO_ENCONTRADA",
                 mensagem: "Voce ainda nao tem uma biografia"
             });
         };

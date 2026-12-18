@@ -1,11 +1,11 @@
 import prisma from "../lib/prisma";
 
-export async function carregarBiografiaService(userId: string) {
+export async function carregarBiografiaService(idDoUsuario: string) {
 
     // BUSCANDO O USUARIO
     const usuario = await prisma.usuarios.findUnique({
         where: {
-            id: userId
+            id: idDoUsuario
         }
     });
 
@@ -26,7 +26,7 @@ export async function carregarBiografiaService(userId: string) {
 
     // // VERIFICANDO SE O USUARIO TEM ALGUMA BIOGRAFIA
     if (!buscandoBiografia) {
-        throw new Error("VOCE_AINDA_NAO_TEM_UMA_BIOGRAFIA");
+        throw new Error("BIOGRAFIA_NAO_ENCONTRADA");
     };
 
     return buscandoBiografia;
