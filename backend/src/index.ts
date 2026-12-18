@@ -17,6 +17,7 @@ import cadastrarUser from "./routes/cadastrar.routes";
 import Login from "./routes/login.routes";
 import carregarNome from "./routes/carregarNome.routes";
 import postagem from "./routes/postagem.routes";
+import pesquisarUsuario from "./routes/pesquisa.routes";
 // import biografia from "./routes/biografia";
 
 // conectando as rotas no servidor
@@ -24,6 +25,7 @@ app.use(cadastrarUser);
 app.use(Login);
 app.use(carregarNome);
 app.use(postagem);
+app.use(pesquisarUsuario);
 // app.use(biografia);
 
 const PORT = process.env.PORT || 3000;

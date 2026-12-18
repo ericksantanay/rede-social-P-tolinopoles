@@ -15,6 +15,15 @@ export async function pesquisaController(req: Request, res: Response) {
       return res.status(200).json({dadosDaBusca});
 
    } catch (error) {
+
+      // TRATAMENTO DE ERROS 
+      if (error instanceof Error && error.message === "USUARIO_NAO_ENCONTRADO") {
+         return res.status(404).json({
+            codigo: "USUARIO_NAO_ENCONTRADO",
+            mensagem: "Usuario não encontrado"
+         });
+      };
+
       return res.status(500).json({mensagem: "Erro no servidor"});
    };
 

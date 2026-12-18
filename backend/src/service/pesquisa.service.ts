@@ -32,6 +32,11 @@ export async function pesquisaService(pesquisa: any) {
         }
     });
 
+    // VERIFICANDO SE ESTA VINDO COM ALGUM RESULTADO DA PESQUISA
+    if (buscaDoUsuarioPesquisado.length === 0) {
+        throw new Error("USUARIO_NAO_ENCONTRADO");
+    };
+
     return buscaDoUsuarioPesquisado;
 
 };
