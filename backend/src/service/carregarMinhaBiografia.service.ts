@@ -15,7 +15,7 @@ export async function carregarBiografiaService(userId: string) {
     };
 
     // BUSCANDO A BIOGRAFIA DO USUARIO
-    const buscandoBiografia = await prisma.biografiaUsuario.findMany({
+    const buscandoBiografia = await prisma.biografiaUsuario.findUnique({
         where: {
             userId: usuario.id
         },
@@ -24,8 +24,8 @@ export async function carregarBiografiaService(userId: string) {
         }
     });
 
-    // VERIFICANDO SE O USUARIO TEM ALGUMA BIOGRAFIA
-    if (buscandoBiografia.length === 0) {
+    // // VERIFICANDO SE O USUARIO TEM ALGUMA BIOGRAFIA
+    if (!buscandoBiografia) {
         throw new Error("VOCE_AINDA_NAO_TEM_UMA_BIOGRAFIA");
     };
 

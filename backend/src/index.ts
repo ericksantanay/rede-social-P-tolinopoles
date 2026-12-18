@@ -19,6 +19,7 @@ import carregarNome from "./routes/carregarNome.routes";
 import postagem from "./routes/postagem.routes";
 import pesquisarUsuario from "./routes/pesquisa.routes";
 import biografia from "./routes/biografia.routes";
+import carregarBiografia from "./routes/carregarMinhaBiografia.routes";
 
 // conectando as rotas no servidor
 app.use(cadastrarUser);
@@ -27,9 +28,10 @@ app.use(carregarNome);
 app.use(postagem);
 app.use(pesquisarUsuario);
 app.use(biografia);
+app.use(carregarBiografia);
 
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-  console.log(`Servidor rodando na porta${PORT}`)
+  console.log(`Servidor rodando na porta ${PORT}`)
 });

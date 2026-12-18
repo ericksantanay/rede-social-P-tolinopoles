@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import {carregarBiografiaService} from "../service/carregarBiografia.service";
+import {carregarBiografiaService} from "../service/carregarMinhaBiografia.service";
 
 interface RequestUserId extends Request {
     userId?: string
