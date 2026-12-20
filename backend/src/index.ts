@@ -20,7 +20,6 @@ import postagem from "./routes/postagem.routes";
 import pesquisarUsuario from "./routes/pesquisa.routes";
 import biografia from "./routes/biografia.routes";
 import carregarMinhaBiografia from "./routes/carregarMinhaBiografia.routes";
-import bioPublica from "./routes/biografiaPublica.routes";
 import fotoDePerfil from "./routes/fotoPerfil.routes";
 
 // conectando as rotas no servidor
@@ -31,7 +30,6 @@ app.use(postagem);
 app.use(pesquisarUsuario);
 app.use(biografia);
 app.use(carregarMinhaBiografia);
-app.use(bioPublica);
 app.use(fotoDePerfil);
 
 const PORT = process.env.PORT || 3000;
