@@ -2,10 +2,7 @@ import prisma from "../lib/prisma";
 import { unlink } from "fs/promises";
 import path from "path";
 
-export async function fotoDePerfilService(
-    userId: string,
-    fotoDePerfil: Express.Multer.File
-) {
+export async function fotoDePerfilService(userId: string, fotoDePerfil: Express.Multer.File) {
 
     // BUSCANDO A FOTO ANTIGA DO USUARIO
     const fotoAntiga = await prisma.fotoDePerfil.findUnique({
@@ -38,7 +35,7 @@ export async function fotoDePerfilService(
         );
 
         await unlink(caminhoImagemAntiga);
-    }
+    };
 
     return buscandoFotoDePerfil;
-}
+};
