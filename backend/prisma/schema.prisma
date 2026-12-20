@@ -19,6 +19,7 @@ model usuarios {
   biografias    biografiaUsuario[]
   curtidas      curtida[]
   refreshTokens refreshTokenSession[]
+  fotoDePerfil  fotoDePerfil?
 }
 
 model postagemUser {
@@ -71,4 +72,13 @@ model refreshTokenSession {
 
   @@index([userId])
   @@index([familyId])
+}
+
+model fotoDePerfil {
+  id                  String @id @default(auto()) @map("_id") @db.ObjectId
+  imagemDePerfil      String
+
+
+  userId  String   @unique @db.ObjectId
+  usuario usuarios @relation(fields: [userId], references: [id])
 }
