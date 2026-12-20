@@ -21,6 +21,7 @@ import pesquisarUsuario from "./routes/pesquisa.routes";
 import biografia from "./routes/biografia.routes";
 import carregarMinhaBiografia from "./routes/carregarMinhaBiografia.routes";
 import fotoDePerfil from "./routes/fotoPerfil.routes";
+import carregarFotoDePerfil from "./routes/carregarFotoDePerfil.routes";
 
 // conectando as rotas no servidor
 app.use(cadastrarUser);
@@ -31,6 +32,7 @@ app.use(pesquisarUsuario);
 app.use(biografia);
 app.use(carregarMinhaBiografia);
 app.use(fotoDePerfil);
+app.use(carregarFotoDePerfil);
 
 const PORT = process.env.PORT || 3000;
 
