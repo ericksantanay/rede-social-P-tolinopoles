@@ -2,14 +2,21 @@ import prisma from "../lib/prisma";
 
 export async function carregarPostagemGeralService() {
 
+    // TRAZENDO OS DADOS DA POSTAGEM
     const buscandoPostagens = await prisma.postagemUser.findMany({
-        select:{
-            id: true,
-            imagem: true,
-            texto: true,
-            userId: true,
-            criadoEm: true,
-            curtidas: true,
+        include: {
+            usuario: {
+                select: {
+                    id: true,
+                    nome: true,
+                    fotoDePerfil: {
+                        select: {
+                            imagemDePerfil: true
+                        }
+                    }
+                }
+            },
+            curtidas: true
         }
     });
  
