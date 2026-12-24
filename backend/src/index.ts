@@ -26,6 +26,8 @@ import deletarPostagem from "./routes/excluirPostagem.routes";
 import minhasPostagemCarregar from "./routes/carregarMinhaPostagem.routes";
 import carregarPostagensGerais from "./routes/carregarPostagensGeral.routes";
 import mostrarMeuPerfil from "./routes/perfilDoUsuario.routes";
+import curtir from "./routes/curtirPostagens.routes";
+
  
 // conectando as rotas no servidor
 app.use(cadastrarUser);
@@ -41,6 +43,8 @@ app.use(deletarPostagem);
 app.use(minhasPostagemCarregar);
 app.use(carregarPostagensGerais);
 app.use(mostrarMeuPerfil);
+app.use(curtir);
+
 
 const PORT = process.env.PORT || 3000;
 
