@@ -4,6 +4,9 @@ export async function carregarPostagemGeralService() {
 
     // TRAZENDO OS DADOS DA POSTAGEM
     const buscandoPostagens = await prisma.postagemUser.findMany({
+        orderBy: {
+            criadoEm: "desc"
+        },
         include: {
             usuario: {
                 select: {
@@ -16,7 +19,11 @@ export async function carregarPostagemGeralService() {
                     }
                 }
             },
-            curtidas: true
+            _count: {
+                select: {
+                    curtidas: true
+                }
+            }
         }
     });
  
