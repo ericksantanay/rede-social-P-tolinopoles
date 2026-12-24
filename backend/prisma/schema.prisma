@@ -57,6 +57,8 @@ model curtida {
 model refreshTokenSession {
   id String @id @default(auto()) @map("_id") @db.ObjectId
 
+  
+
   userId  String   @db.ObjectId
   usuario usuarios @relation(fields: [userId], references: [id])
 

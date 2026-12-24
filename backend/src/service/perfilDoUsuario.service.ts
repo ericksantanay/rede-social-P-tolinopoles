@@ -4,9 +4,33 @@ import prisma from "../lib/prisma";
 export async function mostrarMeuPerfilService(id: string) {
 
     // BUSCANDO O PERFIL DO USUARIO
+    const buscandoPerfil = await prisma.usuarios.findUnique({
+        where: {
+            id: id
+        },
+        select: {
+           id: true,
+           nome: true,
+           biografias: {
+            select:{
+                id: true,
+                biografia: true
+            }
+           },
+           fotoDePerfil: {
+            select: {
+                id: true,
+                imagemDePerfil: true
+            }
+           },
+           
+        }
+    });
     
+    if(!buscandoPerfil) {
+        throw new Error("PERFIL_NAO_ENCONTRADO");
+    };
 
-
-
+    return buscandoPerfil;
 
 };

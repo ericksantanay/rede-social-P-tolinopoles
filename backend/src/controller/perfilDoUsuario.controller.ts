@@ -17,9 +17,18 @@ export async function mostrarMeuPerfilController(req: RequestUserId, res: Respon
 
         const dadosService = await mostrarMeuPerfilService(userId);
 
-        return res.status(200).json();
+        return res.status(200).json(dadosService);
         
     } catch (error) {
+
+        // TRATANDO ERROS
+        if (error instanceof Error && error.message === "PERFIL_NAO_ENCONTRADO") {
+            return res.status(404).json({
+                codigo: "PERFIL_NAO_ENCONTRADO",
+                mensagem: "Perfil não encontrado"
+            });
+        };
+
         return res.status(500).json({mensagem: "Erro no servidor"});
     };
 
