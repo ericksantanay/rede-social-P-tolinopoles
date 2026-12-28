@@ -23,6 +23,12 @@ export async function mostrarMeuPerfilService(id: string) {
                 imagemDePerfil: true
             }
            },
+           _count: {
+            select: {
+                seguidores: true,
+                seguindo: true
+            }
+           }
            
         }
     });
