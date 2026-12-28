@@ -26,6 +26,7 @@ import carregarPostagensGerais from "./routes/carregarPostagensGeral.routes";
 import mostrarMeuPerfil from "./routes/perfilDoUsuario.routes";
 import curtir from "./routes/curtirPostagens.routes";
 import seguirUsuario from "./routes/seguirUsuario.routes";
+import listaDeSeguidores from "./routes/listagemDePessoasSeguidores.routes";
 
  
 // conectando as rotas no servidor
@@ -42,6 +43,7 @@ app.use(carregarPostagensGerais);
 app.use(mostrarMeuPerfil);
 app.use(curtir);
 app.use(seguirUsuario);
+app.use(listaDeSeguidores);
 
 
 const PORT = process.env.PORT || 3000;
