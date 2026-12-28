@@ -20,6 +20,8 @@ model usuarios {
   curtidas      curtida[]
   refreshTokens refreshTokenSession[]
   fotoDePerfil  fotoDePerfil?
+  seguindo   seguidor[] @relation("UsuarioSeguindo")
+  seguidores seguidor[] @relation("UsuarioSeguidores")
 }
 
 model postagemUser {
@@ -83,4 +85,18 @@ model fotoDePerfil {
 
   userId  String   @unique @db.ObjectId
   usuario usuarios @relation(fields: [userId], references: [id])
+}
+
+model seguidor {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  seguidorId String   @db.ObjectId
+  seguidor   usuarios @relation("UsuarioSeguindo", fields: [seguidorId], references: [id])
+
+  seguidoId String   @db.ObjectId
+  seguido   usuarios @relation("UsuarioSeguidores", fields: [seguidoId], references: [id])
+
+  criadoEm DateTime @default(now())
+
+  @@unique([seguidorId, seguidoId])
 }
