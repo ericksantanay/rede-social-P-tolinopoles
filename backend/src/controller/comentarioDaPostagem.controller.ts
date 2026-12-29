@@ -31,17 +31,33 @@ export async function comentarController(req: RequestUserId, res: Response) {
     }
 
     // COMENTARIOS NAO SER MUITO GRANDE
-    if (comentario.length > 500) {
+    if (comentario.length > 500 || comentario.length < 0) {
         return res.status(400).json({ mensagem: "O comentário deve ter no máximo 500 caracteres" });
     }
 
     try {
       
-        await comentarService(userId, idDaPostagem);
+        const dadosDoService = await comentarService(userId, idDaPostagem, comentario);
 
-        return res.status(200).json();
+        return res.status(201).json(dadosDoService);
         
     } catch (error) {
+
+        // TRATAMENTO DE ERROS 
+        if (error instanceof Error && error.message === "POSTAGEM_NAO_ENCONTRADA") {
+            return res.status(404).json({
+                codigo: "POSTAGEM_NAO_ENCONTRADA",
+                mensagem: "Postagem não encontrada"
+            });
+        };
+
+        if (error instanceof Error && error.message === "USUARIO_NAO_ENCONTRADO") {
+            return res.status(404).json({
+                codigo: "USUARIO_NAO_ENCONTRADO",
+                mensagem: "Usuario não encontrado"
+            });
+        };
+
         return res.status(500).json({mensagem: "Erro no servidor"});
     };
 
