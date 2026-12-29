@@ -11,7 +11,7 @@ export async function fotoDePerfilController(req: RequestUserId, res: Response) 
     const imagemDePerfil = req.file;
 
     if (!userId) {
-        return res.status(400).json({ mensagem: "Id do usuario invalido" });
+        return res.status(401).json({ mensagem: "Usuário não autenticado" });
     };
 
     if (!imagemDePerfil) {

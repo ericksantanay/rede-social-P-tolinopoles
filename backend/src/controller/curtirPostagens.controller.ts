@@ -11,7 +11,7 @@ export async function curtirController(req: RequestUserId, res: Response) {
     const postagemId = req.params.id;
 
     if (!userId) {
-        return res.status(400).json({mensagem: "Id do usuario invalido"});
+        return res.status(401).json({ mensagem: "Usuário não autenticado" });
     };
 
     if (typeof postagemId !== "string" || !/^[0-9a-fA-F]{24}$/.test(postagemId)) {

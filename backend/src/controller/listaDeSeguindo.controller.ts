@@ -10,7 +10,7 @@ export async function listagemDeSeguindoController(req: RequestUserId, res: Resp
     const userId = req.userId;
 
     if (!userId) {
-        return res.status(400).json({mensagem: "Id do usuario invalido"});
+       return res.status(401).json({ mensagem: "Usuário não autenticado" });
     };
 
     try {

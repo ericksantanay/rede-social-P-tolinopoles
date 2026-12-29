@@ -17,7 +17,7 @@ export async function biografiaController(req: RequestUserId, res: Response) {
 
     // VERIFICANDO O USER ID
     if (!userId) {
-        return res.status(400).json({mensagem: "Id do usuario invalido"});
+        return res.status(401).json({ mensagem: "Usuário não autenticado" });
     };
 
     // PEGANDO A BIOGRAFIA SEM ESPAÇOS

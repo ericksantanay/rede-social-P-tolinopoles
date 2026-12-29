@@ -14,7 +14,7 @@ export async function deletarPostagemController(req: RequestUserId, res: Respons
         return res.status(400).json({mensagem: "Id do usuario invalido"});
     };
 
-    if (!idDaPostagem) {
+    if (typeof idDaPostagem !== "string" || !/^[0-9a-fA-F]{24}$/.test(idDaPostagem)) {
         return res.status(400).json({mensagem: "Id do anuncio invalido"});
     };
 

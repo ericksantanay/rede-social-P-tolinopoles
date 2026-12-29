@@ -10,7 +10,7 @@ export async function carregarMinhaPostagemController(req: RequestUserId, res: R
     const userId = req.userId;
 
     if (!userId) {
-        return res.status(400).json({mensagem: "Id do usuario invalido"});
+        return res.status(401).json({ mensagem: "Usuário não autenticado" });
     };
 
     try {
