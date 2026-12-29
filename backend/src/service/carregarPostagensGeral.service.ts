@@ -7,7 +7,11 @@ export async function carregarPostagemGeralService() {
         orderBy: {
             criadoEm: "desc"
         },
-        include: {
+        select: {
+            id: true,
+            imagem: true,
+            texto: true,
+            criadoEm: true,
             usuario: {
                 select: {
                     id: true,
@@ -21,9 +25,32 @@ export async function carregarPostagemGeralService() {
             },
             _count: {
                 select: {
-                    curtidas: true
+                    curtidas: true,
+                    comentarios: true 
+                }
+            },
+            comentarios: {
+                orderBy: {
+                    criadoEm: "asc"
+                },
+                select: {
+                    id: true,
+                    comentario: true,
+                    criadoEm: true,
+                    usuario: {
+                        select: {
+                            id: true,
+                            nome: true,
+                            fotoDePerfil: {
+                                select: {
+                                    imagemDePerfil: true
+                                }
+                            }
+                        }
+                    }
                 }
             }
+
         }
     });
  
