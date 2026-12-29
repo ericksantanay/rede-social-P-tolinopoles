@@ -20,6 +20,6 @@ export async function postagemService(userId: string, texto: string | null, imag
         }
     });
 
-    return {postagemDoUsuario};
+    return postagemDoUsuario;
 
 }
