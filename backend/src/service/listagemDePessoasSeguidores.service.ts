@@ -35,29 +35,3 @@ export async function listarSeguidoresService(userId: string) {
     return buscandoSeguidores;
 
 };
-
-
-//           seguindo: {
-//             select: {
-//                 id: true,
-//                 seguido: {
-//                     select: {
-//                         id: true,
-//                         nome: true,
-//                         fotoDePerfil: true
-//                     }
-//                 },
-//             }
-//            },
-//            seguidores: {
-//             select: {
-//                 id: true,
-//                 seguidor: {
-//                     select: {
-//                         id: true,
-//                         nome: true,
-//                         fotoDePerfil: true
-//                     }
-//                 }
-//             }
-//            }
