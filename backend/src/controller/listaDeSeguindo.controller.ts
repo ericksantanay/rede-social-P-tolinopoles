@@ -15,9 +15,9 @@ export async function listagemDeSeguindoController(req: RequestUserId, res: Resp
 
     try {
 
-        await listagemDeSeguindoService(userId);
+        const dadosService = await listagemDeSeguindoService(userId);
 
-        return res.status(200).json();
+        return res.status(200).json(dadosService);
 
     } catch (error) {
 
@@ -35,7 +35,6 @@ export async function listagemDeSeguindoController(req: RequestUserId, res: Resp
                 mensagem: "Não esta seguindo ninguem"
             });
         };
-
 
         return res.status(500).json({mensagem: "Erro no servidor"});
     };
