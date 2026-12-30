@@ -29,19 +29,19 @@ export async function loginService(dados: dadosLoginService) {
         throw new Error("USUARIO_OU_SENHA_INVALIDOS");
     };
 
-    const familuId = crypto.randomUUID();
+    const familyId = crypto.randomUUID();
     const jti = crypto.randomUUID();
 
     const accessToken = jwt.sign({id: usuario.id}, process.env.JWT_SECRET ?? "", {expiresIn: "10m"});
 
-    const refreshToken = jwt.sign({id: usuario.id, jti: jti, familuId: familuId}, process.env.REFRESH_SECRET ?? "", {expiresIn: "7d"});
+    const refreshToken = jwt.sign({id: usuario.id, jti: jti, familyId: familyId}, process.env.REFRESH_SECRET ?? "", {expiresIn: "7d"});
 
     const hashToken = crypto.createHash("sha256").update(refreshToken).digest("hex");
 
     await prisma.refreshTokenSession.create({
         data: {
             userId: usuario.id,
-            familyId: familuId,
+            familyId: familyId,
             jti: jti,
             tokenHash: hashToken,
             expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)

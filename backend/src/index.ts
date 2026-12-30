@@ -30,6 +30,7 @@ import listaDeSeguidores from "./routes/listagemDePessoasSeguidores.routes";
 import listagemDeSeguindos from "./routes/listaDeSeguindo.routes";
 import comentar from "./routes/comentarioDaPostagem.routes";
 import editarPostagem from "./routes/editarPostagem.routes";
+import refresh from "./routes/refreshToken.routes";
  
 // conectando as rotas no servidor
 app.use(cadastrarUser);
@@ -49,7 +50,7 @@ app.use(listaDeSeguidores);
 app.use(listagemDeSeguindos);
 app.use(comentar);
 app.use(editarPostagem);
-
+app.use(refresh);
 
 const PORT = process.env.PORT || 3000;
 
