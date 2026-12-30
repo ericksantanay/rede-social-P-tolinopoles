@@ -25,6 +25,16 @@ export async function curtirController(req: RequestUserId, res: Response) {
         return res.status(200).json(dadosService);
         
     } catch (error) {
+
+        // TRATAMENTO DE ERROS
+        if (error instanceof Error && error.message === "POSTAGEM_NAO_EXISTE") {
+            return res.status(404).json({
+                codigo: "POSTAGEM_NAO_EXISTE",
+                mensagem: "Postagem não encontrada"
+            });
+        };
+
+
         return res.status(500).json({mensagem: "Erro no servidor"});
     };
 
