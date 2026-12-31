@@ -28,7 +28,7 @@ export async function logoutController(req: Request, res: Response) {
 
         limparCookies();
 
-        return res.status(200).json({mensagem: "Logout realizado com sucesso"});
+        return res.status(200).json({mensagem: "Saindo da sua conta..."});
         
     } catch (error) {
 
