@@ -41,6 +41,21 @@ export async function refreshController(req: Request, res: Response) {
             sameSite: "lax"
         });
 
+        // TRATAMENTO DE ERROS
+        if (error instanceof Error && error.message === "TOKEN_INVALIDO") {
+            return res.status(401).json({
+                codigo: "TOKEN_INVALIDO",
+                mensagem: "Token Invalido"
+            });
+        };
+
+        if (error instanceof Error && error.message === "TOKEN_EXPIRADO") {
+            return res.status(401).json({
+                codigo: "TOKEN_EXPIRADO",
+                mensagem: "Token expirado"
+            });
+        };
+
         return res.status(401).json({
             mensagem: "Refresh token inválido ou expirado."
         });
