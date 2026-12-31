@@ -48,17 +48,17 @@ if (formulario) {
                 if (!nomeUser || !senhaUser || !email || isNaN(dataUser)) {
                     
                     // Aqui esta mostrando a mensagem 
-                        let mensagem0 = setTimeout(() => {
-                            mensagemPreencherOsCampos.style.display = 'block'
-                        }, 10);
+                    let mensagem0 = setTimeout(() => {
+                        mensagemPreencherOsCampos.style.display = 'block'
+                    }, 10);
 
-                        // aqui esta escondendo a mensagem depois de 4 segundos
-                        setTimeout(() => {
-                            clearTimeout(mensagem0);
-                            mensagemPreencherOsCampos.style.display = 'none'
-                        }, 4000)
+                    // aqui esta escondendo a mensagem depois de 4 segundos
+                    setTimeout(() => {
+                        clearTimeout(mensagem0);
+                        mensagemPreencherOsCampos.style.display = 'none'
+                    }, 4000)
 
-                        return
+                    return
 
                 };
 
@@ -66,15 +66,15 @@ if (formulario) {
                 let dataUserComprimento = String(dataUser)
 
                 // Verificando o comprimento do value que esta vindo do input DateUser
-                if (dataUserComprimento.length > 4) {
-                    return alert('Digite a data corretamente')
+                if (dataUserComprimento.length !== 4) {
+                    return alert('Digite a data corretamente');
                 };
 
                 // Verificando a Idade do usuarios
                 let data =  new Date()
 
                 // Ano atual
-                let dataAtual = data.getFullYear()
+                let dataAtual = data.getFullYear();
 
                 // Data atual menos o ano que o usuário colocou
                 let idade = (dataAtual - dataUser);
@@ -84,7 +84,6 @@ if (formulario) {
                         mensagemMenorDeIdade.style.display = 'block'
                     }, 10)
 
-
                     // removendo card
                     setTimeout(() => {
                         clearTimeout(mensagem1)
@@ -93,7 +92,6 @@ if (formulario) {
 
                     return
                 };
-
 
                 try {
                     
@@ -121,6 +119,22 @@ if (formulario) {
                     
                     console.log(dadosDeCadastro);
 
+                    if (dadosDeCadastro.mensagem === "Email já cadastrado") {
+                        
+                        let mensagemUserExistente = setTimeout(() => {
+                            mensagemUsuarioEmUso.style.display = "block";
+                        }, 10);
+                        
+                        setTimeout(() => {
+                            clearTimeout(mensagemUserExistente);
+
+                            mensagemUsuarioEmUso.style.display = "none";
+                        }, 4000);
+
+
+                        return
+                    }
+
                     if (dadosDeCadastro.mensagem === "Email ou senha invalidos") {
                         return alert("Email ou senha invalidos");
                     };
@@ -133,93 +147,38 @@ if (formulario) {
                         return alert("Ano de nascimento invalido");
                     };
 
+                    if (dadosDeCadastro.mensagem === "Voce precisa ter 18 anos para continuar") {
+                       
+                        let mensagemMenorIdade = setTimeout(() => {
+                            mensagemMenorDeIdade.style.display = "block"
+                        }, 10);
+                        
+                        setTimeout(() => {
+                            clearTimeout(mensagemMenorIdade);
+                            mensagemMenorDeIdade.style.display = 'none'
+                        }, 4000);
+
+                        return;
+                    };
 
                 } catch (error) {
-                    
-                }
 
-
-
-                // try {
-                    
-                    
-
-
-                //     // Verificando a data de nascimento
-                //     // if (idade < 18 || response.status === 403) {
-                        
-                //     //     // mensagem de menor de idade
-                        
-                //     //     // mostrando card
-                        
-                //     // }
-
-
-                //         // CONDIÇÕES COM OS ERROS HTTP
-                //         // Pedindo pora o usuario se cadastrar
-                //         // if (response.status === 404) {
-                //         //     alert('Erro cadastre-se')
-                //         //     return
-                //         // };
-
-                //         // Caso o nome seja igual ao que tem no banco de dados, no caso se o nome já existir
-                //         // if(response.status === 409) {
-
-                //         //     // mostrando a mensagem
-                //         //     let mensagem2 = setTimeout(() =>{
-                //         //         mensagemUsuarioEmUso.style.display = 'block'
-                //         //     }, 10)
-
-
-                //         //     // removendo a mensagem
-                //         //     setTimeout(() => {
-                //         //         clearTimeout(mensagem2)
-                //         //         mensagemUsuarioEmUso.style.display = 'none'
-                //         //     }, 4000)
-
-                //         //     return 
-                //         // }
-
-
-                //         // criando o usuario
-                //         if (response.status === 201) {
-                            
-                //             // mostrando mensagem 
-                //             let mensagem3 = setTimeout(() => {
-                //                mensagemContaCriada.style.display = 'block' 
-                //             }, 10)
-
-
-                //             // removendo a mensagem
-                //             setTimeout(() => {
-                //                 clearTimeout(mensagem3)
-                //                 mensagemContaCriada.style.display = 'none'
-                //             }, 4000)
-
-                //             return;
-                //         }
-
-                //     }
-                // } catch (error) {
-                    
-                //     // mostrando mensagem de erro no servidor 
-                //     let mensagem4 = setTimeout(() => {
-                //         mensagemDeErroNoServidor.style.display = 'block'
-                //     }, 10)
+                    let mensagem4 = setTimeout(() => {
+                        mensagemDeErroNoServidor.style.display = 'block'
+                    }, 10)
                 
                     
-                //     setTimeout(() => {
-                //         clearTimeout(mensagem4)
-                //         mensagemDeErroNoServidor.style.display = 'none'
-                //     }, 4000)
+                    setTimeout(() => {
+                        clearTimeout(mensagem4)
+                        mensagemDeErroNoServidor.style.display = 'none'
+                    }, 4000)
 
-                //     return
-                // }
+                    return;
+                    
+                };
 
-            // ###########################################################
+        } 
 
-        } // If com o instanceof
-
-    }); // Final do formulario 
+    }); 
 
 }
