@@ -5,7 +5,7 @@ export async function cadastroController(req: Request, res: Response) {
 
     const {nome, email, senha, anoNascimento} = req.body;
 
-// VALIDANDO OS TIPOS
+    // VALIDANDO OS TIPOS
     // ==========
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -36,10 +36,10 @@ export async function cadastroController(req: Request, res: Response) {
     } catch (error) {
 
         // TRATANDO OS ERROS
-        if(error instanceof Error && error.message === "ANO_NASCIMENTO_INVALIDO") {
-            return res.status(400).json({
-                codigo: "ANO_NASCIMENTO_INVALIDO",
-                mensagem: "Ano de nascimento invalido"
+        if (error instanceof Error && error.message === "EMAIL_JA_CADASTRADO") {
+            return res.status(409).json({
+                codigo: "EMAIL_JA_CADASTRADO",
+                mensagem: "Email já cadastrado"
             });
         };
 
@@ -50,13 +50,14 @@ export async function cadastroController(req: Request, res: Response) {
             });
         };
 
-        if (error instanceof Error && error.message === "EMAIL_JA_CADASTRADO") {
-            return res.status(409).json({
-                codigo: "EMAIL_JA_CADASTRADO",
-                mensagem: "Email já cadastrado"
+        if(error instanceof Error && error.message === "ANO_NASCIMENTO_INVALIDO") {
+            return res.status(400).json({
+                codigo: "ANO_NASCIMENTO_INVALIDO",
+                mensagem: "Ano de nascimento invalido"
             });
         };
 
+        
         if (error instanceof Error && error.message === "VOCE_PRECISA_TER_18_ANOS_PARA_CONTINUAR") {
             return res.status(409).json({
                 codigo: "VOCE_PRECISA_TER_18_ANOS_PARA_CONTINUAR",

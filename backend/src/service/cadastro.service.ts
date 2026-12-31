@@ -23,14 +23,9 @@ export async function cadastroService(dados: dadosCadastro) {
 
     if(dados.senha.length < 6) {
         throw new Error("SENHA_MUITO_CURTA")
-    }
-
-    const salt = await bcrypt.genSalt(10);
-
-    const senhaCript = await bcrypt.hash(dados.senha, salt);
+    };
 
     // VERIFICANDO IDADE
-    
     // DATA
     const data = new Date();
 
@@ -41,12 +36,15 @@ export async function cadastroService(dados: dadosCadastro) {
 
     if (idadeAtual > 115) {
         throw new Error("ANO_NASCIMENTO_INVALIDO");
-    }
+    };
 
     if (idadeAtual < 18) {
         throw new Error("VOCE_PRECISA_TER_18_ANOS_PARA_CONTINUAR");
     };
 
+    const salt = await bcrypt.genSalt(10);
+
+    const senhaCript = await bcrypt.hash(dados.senha, salt);
 
     if (!usuario) {
         await prisma.usuarios.create({
